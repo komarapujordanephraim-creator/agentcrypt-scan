@@ -1,3 +1,6 @@
+> **This project has moved.** AgentCrypt v2 is a rewrite with structured parsing for Claude Code, Cursor, VS Code, Gemini and Codex configs, 24 rules (including tool poisoning), HTML/SARIF reports and baselines.
+> **Use it here: [github.com/komarapujordanephraim-creator/agentcrypt](https://github.com/komarapujordanephraim-creator/agentcrypt)**. This repository is archived and kept only so existing links keep working.
+
 # AgentCrypt Scan
 
 One offline scan for two problems that usually need two different tools:
