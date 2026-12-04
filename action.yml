@@ -17,7 +17,13 @@ runs:
   using: "composite"
   steps:
     - shell: bash
+      # Inputs are passed as environment variables so they can't inject shell commands.
+      env:
+        AC_ACTION_PATH: ${{ github.action_path }}
+        AC_PATH: ${{ inputs.path }}
+        AC_SARIF: ${{ inputs.sarif }}
+        AC_FAIL_ON: ${{ inputs.fail-on }}
       run: |
-        python3 -m pip install --quiet "${{ github.action_path }}"
-        agentcrypt scan "${{ inputs.path }}" --format sarif -o "${{ inputs.sarif }}" --fail-on none
-        agentcrypt scan "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}"
+        python3 -m pip install --quiet "$AC_ACTION_PATH"
+        agentcrypt scan "$AC_PATH" --format sarif -o "$AC_SARIF" --fail-on none
+        agentcrypt scan "$AC_PATH" --fail-on "$AC_FAIL_ON"
