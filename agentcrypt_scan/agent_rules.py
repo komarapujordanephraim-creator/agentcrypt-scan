@@ -105,7 +105,7 @@ AGENT_RULES = [
 # the model still reads them: zero-width characters, bidi controls and the
 # Unicode "tag" block (U+E0000 to U+E007F).
 INVISIBLE_RE = re.compile(
-    "[​‌‍⁠﻿‪-‮⁦-⁩]|[\U000E0000-\U000E007F]"
+    "[\u200b\u200c\u200d\u2060\ufeff\u202a-\u202e\u2066-\u2069]|[\U000E0000-\U000E007F]"
 )
 
 INVISIBLE_RULE = AgentRule(
